@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { books, genres } from './data/books'
 import { emit } from './lib/eventBus'
 
-import Header from './components/header'
+import Header from './components/Header'
 import FilterBar from './components/filterBar'
 import BookGrid from './components/BookGrid'
 import LoanPanel from './components/LoanPanel'
