@@ -25,3 +25,5 @@ export default function Footer() {
     </footer>
   )
 }
+
+// rodapé da aplicação

@@ -20,3 +20,5 @@ export default function BookGrid({ books, loans, onBorrow }) {
     </div>
   )
 }
+
+// organiza e exibe os cartões de livros

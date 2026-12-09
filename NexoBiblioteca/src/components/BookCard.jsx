@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
 export default function BookCard({ book, loans, onBorrow }) {
-  const [checking, setChecking] = useState(false)
-  const [availability, setAvailability] = useState('')
+  const [checking, setChecking] = useState(false) // indica se a consulta de disponibilidade está acontecendo
+  const [availability, setAvailability] = useState('') // armazena o resultado da consulta de disponibilidade
 
   // Verifica se o livro já foi emprestado
   const isLoaned = loans.some((loan) => loan.id === book.id)
@@ -15,17 +15,21 @@ export default function BookCard({ book, loans, onBorrow }) {
     setChecking(true)
     setAvailability('')
 
+    // cria uma Promise para simular uma consulta assincrona
     new Promise((resolve) => {
       setTimeout(() => {
+        // aguarda antes de retornar o resultado
         resolve(book.available && !isLoaned)
       }, 900)
     }).then((result) => {
+      // exibe o resultado da consulta
       if (result) {
         setAvailability('Disponível para empréstimo')
       } else {
         setAvailability('Indisponível no momento')
       }
 
+      // finaliza o estado de carregamento
       setChecking(false)
     })
   }
@@ -93,3 +97,5 @@ export default function BookCard({ book, loans, onBorrow }) {
     </Card>
   )
 }
+
+// mostra as informações de cada livro e suas ações

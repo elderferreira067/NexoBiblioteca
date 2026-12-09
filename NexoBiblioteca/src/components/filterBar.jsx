@@ -19,3 +19,5 @@ export default function FilterBar({ activeGenre, onGenreChange }) {
     </div>
   )
 }
+
+// filtros de livros

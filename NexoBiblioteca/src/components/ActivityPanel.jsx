@@ -5,15 +5,20 @@ import { Card, CardContent } from '@/components/ui/card'
 export default function ActivityPanel() {
   const [activities, setActivities] = useState([])
 
+  // executa quando o componente é carregado
   useEffect(() => {
+
+    // funcao chamada quando uma nova atividade é recebida
     function handleActivity(activity) {
       setActivities((currentActivities) => {
         return [activity, ...currentActivities].slice(0, 5)
       })
     }
 
+    // inscreve o componente para receber novas atividades
     const unsubscribe = subscribe(handleActivity)
 
+    // cancela a inscriçao quando o componente é removido
     return () => {
       unsubscribe()
     }

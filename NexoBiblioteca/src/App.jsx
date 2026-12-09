@@ -1,6 +1,10 @@
+// importa o useState pra controlar informações que mudam na tela
 import { useState } from 'react'
 
+// importa os dados dos livros e os generos disponiveis
 import { books, genres } from './data/books'
+
+// importa a função responsavel por avisar o painel de atividades
 import { emit } from './lib/eventBus'
 
 import Header from './components/Header'
@@ -13,14 +17,19 @@ import Footer from './components/Footer'
 
 import { Input } from './components/ui/input'
 
+// componente principal da aplicação
 function App() {
+
+  // estados que armazenam as informações da aplicação
   const [activeGenre, setActiveGenre] = useState('Todos')
   const [search, setSearch] = useState('')
   const [loans, setLoans] = useState([])
   const [isDark, setIsDark] = useState(false)
 
+  //procura um livro em destaque ou utiliza o primeiro livro da lista
   const featuredBook = books.find((book) => book.featured) || books[0]
 
+  //filtra os livros pelo genero e pelo texto pesquisado
   const filteredBooks = books.filter((book) => {
     const searchText = search.toLowerCase().trim()
 
@@ -34,6 +43,7 @@ function App() {
     return matchesGenre && matchesSearch
   })
 
+  // registra uma atividade e envia para os componentes inscritos
   function registerActivity(message) {
     emit({
       id: Date.now(),
@@ -45,11 +55,13 @@ function App() {
     })
   }
 
+  // realiza o emprestimo de um livro
   function handleBorrow(book) {
     const alreadyBorrowed = loans.some(
       (loan) => loan.id === book.id
     )
 
+    // impede emprestimos de livros indisponiveis ou ja emprestados
     if (!book.available || alreadyBorrowed) {
       return
     }
@@ -59,6 +71,7 @@ function App() {
     registerActivity('Empréstimo realizado: ' + book.title)
   }
 
+    // realiza a devolução de um livro
   function handleReturn(bookId) {
     const returnedBook = loans.find(
       (book) => book.id === bookId
@@ -75,10 +88,12 @@ function App() {
     registerActivity('Livro devolvido: ' + returnedBook.title)
   }
 
+  // registra uma solicitação de reserva pelo email
   function handleReserve(email) {
     registerActivity('Reserva solicitada por ' + email)
   }
 
+  // alterna entre claro e escuro
   function handleToggleTheme() {
     setIsDark((currentTheme) => !currentTheme)
   }

@@ -32,3 +32,5 @@ export default function LoanPanel({ loans, onReturn }) {
     </Card>
   )
 }
+
+// mostra os livros emprestados e permite devolve-los

@@ -6,15 +6,18 @@ import { Input } from '@/components/ui/input'
 export default function ReservationForm({ onReserve }) {
   const [email, setEmail] = useState('')
 
+  // função executada quando o formulario é enviado
   function handleSubmit(event) {
+
     event.preventDefault()
 
     if (email.trim() === '') {
       return
     }
 
-    onReserve(email)
-    setEmail('')
+    onReserve(email) // envia o email para o componente principal
+
+    setEmail('') // limpa o campo após envio
   }
 
   return (
@@ -37,3 +40,5 @@ export default function ReservationForm({ onReserve }) {
     </Card>
   )
 }
+
+// formulario de reserva por email
