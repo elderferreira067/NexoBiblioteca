@@ -1,44 +1,34 @@
+import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
 export default function LoanPanel({ loans, onReturn }) {
   return (
-    <section className="space-y-4">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
-          Sua conta
-        </p>
+    <Card>
+      <CardContent className="space-y-4">
+        <h2 className="text-lg font-bold">Meus empréstimos</h2>
 
-        <h2 className="text-xl font-black">
-          Meus empréstimos
-        </h2>
-      </div>
-
-      {loans.length === 0 ? (
-        <p className="rounded-xl bg-zinc-100 p-5 text-sm text-zinc-500 dark:bg-zinc-900">
-          Você ainda não possui livros emprestados.
-        </p>
-      ) : (
-        <div className="space-y-3">
-          {loans.map((book) => (
+        {loans.length === 0 ? (
+          <p className="text-sm text-zinc-500">
+            Você ainda não pegou nenhum livro emprestado.
+          </p>
+        ) : (
+          loans.map((book) => (
             <div
               key={book.id}
-              className="flex flex-col justify-between gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800 sm:flex-row sm:items-center"
+              className="flex items-center justify-between gap-3 border-b pb-3"
             >
               <div>
-                <h3 className="font-bold">{book.title}</h3>
+                <p className="font-semibold">{book.title}</p>
                 <p className="text-sm text-zinc-500">{book.author}</p>
               </div>
 
-              <Button
-                variant="outline"
-                onClick={() => onReturn(book.id)}
-              >
+              <Button variant="outline" onClick={() => onReturn(book)}>
                 Devolver
               </Button>
             </div>
-          ))}
-        </div>
-      )}
-    </section>
+          ))
+        )}
+      </CardContent>
+    </Card>
   )
 }

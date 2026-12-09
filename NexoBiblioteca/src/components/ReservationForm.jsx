@@ -1,79 +1,39 @@
 import { useState } from 'react'
-import { Input } from '@/components/ui/input'
+import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 
 export default function ReservationForm({ onReserve }) {
   const [email, setEmail] = useState('')
-  const [error, setError] = useState('')
-  const [success, setSuccess] = useState(false)
 
   function handleSubmit(event) {
     event.preventDefault()
 
-    const cleanEmail = email.trim()
-    const atPosition = cleanEmail.indexOf('@')
-    const dotPosition = cleanEmail.lastIndexOf('.')
-
-    if (
-      !cleanEmail ||
-      atPosition <= 0 ||
-      dotPosition <= atPosition + 1 ||
-      dotPosition === cleanEmail.length - 1
-    ) {
-      setError('Digite um e-mail válido para continuar.')
-      setSuccess(false)
+    if (email.trim() === '') {
       return
     }
 
-    onReserve(cleanEmail)
-    setError('')
-    setSuccess(true)
+    onReserve(email)
     setEmail('')
   }
 
   return (
-    <section className="rounded-2xl bg-zinc-950 p-6 text-white">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
-        Fique por dentro
-      </p>
+    <Card>
+      <CardContent className="space-y-4">
+        <h2 className="text-lg font-bold">Reservar um livro</h2>
 
-      <h2 className="mt-2 text-xl font-black">
-        Receba novidades da biblioteca
-      </h2>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <Input
+            type="email"
+            placeholder="Digite seu e-mail"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
 
-      <p className="mt-2 text-sm text-zinc-400">
-        Informe seu e-mail para registrar seu interesse.
-      </p>
-
-      <form
-        onSubmit={handleSubmit}
-        className="mt-5 flex flex-col gap-3 sm:flex-row"
-      >
-        <Input
-          type="email"
-          placeholder="seuemail@exemplo.com"
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value)
-            setError('')
-            setSuccess(false)
-          }}
-        />
-
-        <Button type="submit" className="shrink-0">
-          Cadastrar
-        </Button>
-      </form>
-
-      {error && (
-        <p className="mt-3 text-sm text-red-400">{error}</p>
-      )}
-
-      {success && (
-        <p className="mt-3 text-sm text-emerald-400">
-          Cadastro realizado com sucesso!
-        </p>
-      )}
-    </section>
+          <Button type="submit">Fazer reserva</Button>
+        </form>
+      </CardContent>
+    </Card>
   )
 }

@@ -1,20 +1,15 @@
-const listeners = new Set()
+let listeners = []
 
-/**
- * Inscreve uma função para receber eventos.
- * Retorna uma função para cancelar a inscrição.
- */
 export function subscribe(callback) {
-  listeners.add(callback)
+  listeners.push(callback)
 
-  return () => {
-    listeners.delete(callback)
+  return function unsubscribe() {
+    listeners = listeners.filter((listener) => listener !== callback)
   }
 }
 
-/**
- * Envia um evento para todos os inscritos.
- */
-export function emit(event) {
-  listeners.forEach((callback) => callback(event))
+export function emit(activity) {
+  listeners.forEach((callback) => {
+    callback(activity)
+  })
 }

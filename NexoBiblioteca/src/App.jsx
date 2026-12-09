@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 
 import { books, genres } from './data/books'
 import { emit } from './lib/eventBus'
@@ -21,25 +21,23 @@ function App() {
 
   const featuredBook = books.find((book) => book.featured) || books[0]
 
-  const filteredBooks = useMemo(() => {
+  const filteredBooks = books.filter((book) => {
     const searchText = search.toLowerCase().trim()
 
-    return books.filter((book) => {
-      const matchesGenre =
-        activeGenre === 'Todos' || book.genre === activeGenre
+    const matchesGenre =
+      activeGenre === 'Todos' || book.genre === activeGenre
 
-      const matchesSearch =
-        book.title.toLowerCase().includes(searchText) ||
-        book.author.toLowerCase().includes(searchText)
+    const matchesSearch =
+      book.title.toLowerCase().includes(searchText) ||
+      book.author.toLowerCase().includes(searchText)
 
-      return matchesGenre && matchesSearch
-    })
-  }, [activeGenre, search])
+    return matchesGenre && matchesSearch
+  })
 
   function registerActivity(message) {
     emit({
       id: Date.now(),
-      message,
+      message: message,
       time: new Date().toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
@@ -52,11 +50,13 @@ function App() {
       (loan) => loan.id === book.id
     )
 
-    if (!book.available || alreadyBorrowed) return
+    if (!book.available || alreadyBorrowed) {
+      return
+    }
 
     setLoans((currentLoans) => [...currentLoans, book])
 
-    registerActivity(`Empréstimo realizado: ${book.title}`)
+    registerActivity('Empréstimo realizado: ' + book.title)
   }
 
   function handleReturn(bookId) {
@@ -64,17 +64,19 @@ function App() {
       (book) => book.id === bookId
     )
 
-    if (!returnedBook) return
+    if (!returnedBook) {
+      return
+    }
 
     setLoans((currentLoans) =>
       currentLoans.filter((book) => book.id !== bookId)
     )
 
-    registerActivity(`Livro devolvido: ${returnedBook.title}`)
+    registerActivity('Livro devolvido: ' + returnedBook.title)
   }
 
   function handleReserve(email) {
-    registerActivity(`Reserva solicitada por ${email}`)
+    registerActivity('Reserva solicitada por ' + email)
   }
 
   function handleToggleTheme() {
