@@ -58,7 +58,6 @@ export default function ReservationForm({ onReserve }) {
             setError('')
             setSuccess(false)
           }}
-          className="border-zinc-700 bg-zinc-900 text-white"
         />
 
         <Button type="submit" className="shrink-0">

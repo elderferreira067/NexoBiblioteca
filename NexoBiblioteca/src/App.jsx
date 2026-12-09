@@ -19,12 +19,14 @@ function App() {
   const [loans, setLoans] = useState([])
   const [isDark, setIsDark] = useState(false)
 
+  const featuredBook = books.find((book) => book.featured) || books[0]
+
   const filteredBooks = useMemo(() => {
+    const searchText = search.toLowerCase().trim()
+
     return books.filter((book) => {
       const matchesGenre =
         activeGenre === 'Todos' || book.genre === activeGenre
-
-      const searchText = search.toLowerCase().trim()
 
       const matchesSearch =
         book.title.toLowerCase().includes(searchText) ||
@@ -34,11 +36,9 @@ function App() {
     })
   }, [activeGenre, search])
 
-  const featuredBook = books.find((book) => book.featured) || books[0]
-
   function registerActivity(message) {
     emit({
-      id: `${Date.now()}-${Math.random()}`,
+      id: Date.now(),
       message,
       time: new Date().toLocaleTimeString('pt-BR', {
         hour: '2-digit',
@@ -48,16 +48,21 @@ function App() {
   }
 
   function handleBorrow(book) {
-    const alreadyBorrowed = loans.some((loan) => loan.id === book.id)
+    const alreadyBorrowed = loans.some(
+      (loan) => loan.id === book.id
+    )
 
     if (!book.available || alreadyBorrowed) return
 
     setLoans((currentLoans) => [...currentLoans, book])
+
     registerActivity(`Empréstimo realizado: ${book.title}`)
   }
 
   function handleReturn(bookId) {
-    const returnedBook = loans.find((book) => book.id === bookId)
+    const returnedBook = loans.find(
+      (book) => book.id === bookId
+    )
 
     if (!returnedBook) return
 
@@ -78,7 +83,17 @@ function App() {
 
   return (
     <div className={isDark ? 'dark' : ''}>
-      <main className="min-h-screen bg-zinc-50 px-4 py-6 text-zinc-900 transition-colors dark:bg-zinc-950 dark:text-white sm:px-8 lg:px-12">
+      <main className="
+        min-h-screen
+        bg-zinc-50
+        px-4 py-6
+        text-zinc-900
+        transition-colors
+        dark:bg-zinc-950
+        dark:text-white
+        sm:px-8
+        lg:px-12
+      ">
         <div className="mx-auto max-w-7xl space-y-10">
 
           <Header
@@ -87,7 +102,17 @@ function App() {
             onToggleTheme={handleToggleTheme}
           />
 
-          <section className="grid gap-6 overflow-hidden rounded-3xl bg-zinc-900 p-6 text-white sm:p-10 md:grid-cols-2 md:items-center">
+          <section className="
+            grid gap-6
+            overflow-hidden
+            rounded-3xl
+            bg-zinc-900
+            p-6
+            text-white
+            sm:p-10
+            md:grid-cols-2
+            md:items-center
+          ">
             <div className="space-y-5">
               <p className="text-sm font-bold uppercase tracking-widest text-orange-400">
                 Biblioteca digital
@@ -104,7 +129,7 @@ function App() {
 
               <a
                 href="#catalogo"
-                className="inline-block rounded-xl bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-600"
+                className="inline-block rounded-xl bg-orange-500 px-6 py-3 font-bold text-white hover:bg-orange-600"
               >
                 Explorar catálogo
               </a>
@@ -124,7 +149,7 @@ function App() {
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-zinc-300">
-                {featuredBook.description}
+                {featuredBook.description || 'Conheça esta obra disponível em nosso catálogo.'}
               </p>
 
               <span className="mt-5 inline-block rounded-full bg-orange-500/20 px-4 py-2 text-sm font-semibold text-orange-300">
@@ -133,7 +158,7 @@ function App() {
             </div>
           </section>
 
-          <section className="space-y-5" id="catalogo">
+          <section id="catalogo" className="space-y-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
                 Encontre sua leitura
