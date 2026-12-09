@@ -22,7 +22,7 @@ export default function LoanPanel({ loans, onReturn }) {
                 <p className="text-sm text-zinc-500">{book.author}</p>
               </div>
 
-              <Button variant="outline" onClick={() => onReturn(book)}>
+              <Button variant="outline" onClick={() => onReturn(book.id)}>
                 Devolver
               </Button>
             </div>
